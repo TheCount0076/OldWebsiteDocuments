@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheRiftBeyond</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <h1>Leaderboard</h1>
+
+    <div class="textbox">
+        
+    </div>
+
+    <script>
+        async function fetchLeaderboard() {
+            try {
+                const response = await fetch('https://trbapi.nolife.uk/');
+                const data = await response.json();
+
+                let leaderboardHTML = '<table><tr><th>Rank</th><th>Display Name</th><th>Username</th><th>Cards Count</th></tr>';
+                data.players.forEach((player) => {
+                    leaderboardHTML += `
+                        <tr>
+                            <td>${player.rank}</td>
+                            <td>${player.displayName}</td>
+                            <td>${player.username}</td>
+                            <td>${player.cardsCount}</td>
+                        </tr>`;
+                });
+                leaderboardHTML += '</table>';
+
+                document.querySelector('.textbox').innerHTML = leaderboardHTML;
+            } catch (error) {
+                console.error('Error fetching leaderboard:', error);
+                document.querySelector('.textbox').innerHTML = '<p>Failed to load leaderboard. Please try again later.</p>';
+            }
+        }
+        fetchLeaderboard();
+    </script>
+</body>
+</html>
